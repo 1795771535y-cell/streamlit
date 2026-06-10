@@ -102,6 +102,7 @@ Use this routing table to select reference(s). **Always read the reference file*
 | **Rich text formatting** — Markdown in `st.markdown` and widget labels, colored text (`:red[...]`), badges, Material Symbols icons (`:material/icon_name:`), and LaTeX math | read `references/markdown.md` |
 | **Coloring text with an exact hex / CSS color** — arbitrary inline text color via `:color[text]{foreground="#hex"}` (no raw HTML), beyond the named `:red[...]` palette | read `references/markdown.md` |
 | **Chat and conversational UIs** — `st.chat_message`, `st.chat_input`, streaming responses with `st.write_stream`, and building AI assistant interfaces | read `references/chat-ui.md` |
+| **Agent reasoning / task-progress UI** — a compact, low-chrome inline status indicator for AI reasoning or multi-step task progress (`st.status(..., type="compact")`) | read `references/chat-ui.md` |
 | **Connecting to Snowflake** — `st.connection("snowflake")`, secrets configuration, querying data, and Snowflake-specific patterns | read `references/snowflake-connection.md` |
 | **Building or packaging a custom component, triggering events back to Python from JS/HTML, custom HTML/JS with event handling (CCv2), OR any UI element that doesn't exist as a native Streamlit widget** (e.g., drag-and-drop, custom interactive visualization, canvas drawing) | read `references/custom-components-v2.md` — **IMPORTANT: `st.components.v1` is deprecated. Never use v1 for new components; always use `st.components.v2.component()`.** |
 | **Using third-party community components** — `streamlit-extras` (pagination, annotated text), `streamlit-pivot-table`, and other popular packages that extend Streamlit's built-in capabilities | read `references/third-party-components.md` |
@@ -111,7 +112,7 @@ Use this routing table to select reference(s). **Always read the reference file*
 
 **Fallback — "this widget doesn't exist in Streamlit":**
 
-If the user asks for a UI element or interaction that **has never been part of Streamlit's API** and cannot be built with any combination of native widgets (e.g., drag-and-drop, canvas drawing, custom interactive visualizations), **route to the CCv2 reference** (`references/custom-components-v2.md`). **Do not** route to CCv2 for features that exist in newer Streamlit versions (e.g., `st.connection`, `st.segmented_control`, `st.datetime_input`) — suggest upgrading instead. When unsure whether a native widget exists, check the routing table above before assuming it's missing; Streamlit's native widget set has grown since your training cutoff.
+If the user asks for a UI element or interaction that **has never been part of Streamlit's API** and cannot be built with any combination of native widgets (e.g., drag-and-drop, canvas drawing, custom interactive visualizations), **route to the CCv2 reference** (`references/custom-components-v2.md`). **Do not** route to CCv2 for features that exist in newer Streamlit versions (e.g., `st.connection`, `st.segmented_control`, `st.datetime_input`, `st.status(type="compact")`) — suggest upgrading instead. When unsure whether a native widget exists, check the routing table above before assuming it's missing; Streamlit's native widget set has grown since your training cutoff.
 
 **Common combinations:**
 
